@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .attendance-container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .attendance-table th,
+        .attendance-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .attendance-table th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .attendance-table tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        select, input[type="date"] {
+            padding: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a252f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="attendance-container">
+
+    <h1>Mark Student Attendance</h1>
+
+    <p>
+        <a href="/">Home</a> |
+        <a href="/students">Add Student</a> |
+        <a href="/student-list">Student List</a> |
+        <a href="/reports">Attendance Report</a>
+    </p>
+
+    {% if students %}
+
+    <form action="/save-attendance" method="POST">
+
+        <label><strong>Attendance Date:</strong></label>
+
+        <input
+            type="date"
+            name="attendance_date"
+            required
+        >
+
+        <table class="attendance-table">
+
+            <thead>
+                <tr>
+                    <th>Roll No</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Attendance Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>{{ student[1] }}</td>
+
+                    <td>{{ student[2] }}</td>
+
+                    <td>{{ student[3] }}</td>
+
+                    <td>
+
+                        <select name="{{ student[0] }}" required>
+
+                            <option value="Present">Present</option>
+
+                            <option value="Absent">Absent</option>
+
+                            <option value="Late">Late</option>
+
+                        </select>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <button type="submit">
+            Save Attendance
+        </button>
+
+    </form>
+
+    {% else %}
+
+        <h3>No students registered yet.</h3>
+
+        <a href="/students">Add Students First</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

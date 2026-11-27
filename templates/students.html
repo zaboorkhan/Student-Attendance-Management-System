@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration</h1>
+
+        <form action="/add-student" method="POST" class="student-form">
+
+            <label>Roll Number</label>
+
+            <input type="text"
+                   name="roll_no"
+                   placeholder="Enter Roll Number"
+                   required>
+
+
+            <label>Student Name</label>
+
+            <input type="text"
+                   name="name"
+                   placeholder="Enter Student Name"
+                   required>
+
+
+            <label>Department</label>
+
+            <input type="text"
+                   name="department"
+                   placeholder="Enter Department">
+
+
+            <label>Semester</label>
+
+            <input type="number"
+                   name="semester"
+                   min="1"
+                   max="12"
+                   placeholder="Enter Semester">
+
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Email">
+
+
+            <button type="submit">
+                Save Student
+            </button>
+
+        </form>
+
+
+        <a href="/student-list" class="back-link">
+            View Students
+        </a>
+
+        <br>
+
+        <a href="/" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

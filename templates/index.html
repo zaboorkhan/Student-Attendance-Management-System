@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Attendance Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Student Attendance Management System</h1>
+
+        <p>Welcome to the Student Attendance Dashboard</p>
+
+        <div class="cards">
+
+            <!-- Student Registration -->
+
+            <div class="card">
+
+                <h2>Students</h2>
+
+                <p>Register and manage students</p>
+
+                <a href="/students" class="card-link">
+                    Add New Student
+                </a>
+
+                <a href="/student-list" class="card-link">
+                    View Students
+                </a>
+
+            </div>
+
+
+            <!-- Attendance -->
+
+            <div class="card">
+
+                <h2>Attendance</h2>
+
+                <p>Mark daily student attendance</p>
+
+                <a href="/attendance" class="card-link">
+                    Mark Attendance
+                </a>
+
+            </div>
+
+
+            <!-- Reports -->
+
+            <div class="card">
+
+                <h2>Reports</h2>
+
+                <p>View student attendance records</p>
+
+                <a href="/reports" class="card-link">
+                    View Reports
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
